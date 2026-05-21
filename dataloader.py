@@ -59,7 +59,8 @@ class RSNADICOMDataset(Dataset):
         except Exception as e:
             raise FileNotFoundError(f"Failed to read DICOM image at {img_path}: {e}")
             
-        image = ((image - image.min()) / (image.max() - image.min()) * 255.0).astype(np.uint8)
+        pixel_range = image.max() - image.min()
+        image = ((image - image.min()) / (pixel_range if pixel_range > 0 else 1) * 255.0).astype(np.uint8)
         image = Image.fromarray(image).convert('L')
         
         image_tensor = self.transform(image)
@@ -73,7 +74,7 @@ class RSNADICOMDataset(Dataset):
         
         return image_tensor, sequence_tensor, torch.tensor(label, dtype=torch.long)
 
-def get_rsna_loaders(csv_file, img_dir, batch_size=32, patch_size=7, split_ratio=0.2, num_workers=4):
+def get_rsna_loaders(csv_file, img_dir, batch_size=32, patch_size=7, split_ratio=0.2, num_workers=0):
     train_dataset = RSNADICOMDataset(
         csv_file=csv_file,
         img_dir=img_dir,
