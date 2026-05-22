@@ -36,7 +36,7 @@ def objective(trial, csv_file: str, img_dir: str, device: str):
     criterion_ce = nn.CrossEntropyLoss()
     criterion_mse = nn.MSELoss()
 
-    train_loader, val_loader = get_rsna_loaders(csv_file, img_dir, batch_size=batch_size)
+    train_loader, val_loader = get_rsna_loaders(csv_file, img_dir, batch_size=batch_size, max_samples=500)
 
     for _ in range(TUNE_EPOCHS):
         model.train()
@@ -82,8 +82,8 @@ def run_tuning(csv_file: str, img_dir: str, n_trials: int = 30, device: str = "c
 
 
 if __name__ == "__main__":
-    CSV_FILE = "stage_2_train_labels.csv"
-    IMG_DIR = "stage_2_train_images"
+    CSV_FILE = "data/rsna-pneumonia-detection-challenge/stage_2_train_labels.csv"
+    IMG_DIR = "data/rsna-pneumonia-detection-challenge/stage_2_train_images"
     DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
     best_params = run_tuning(CSV_FILE, IMG_DIR, n_trials=30, device=DEVICE)

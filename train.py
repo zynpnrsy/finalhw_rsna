@@ -197,9 +197,9 @@ def save_summary_csv(summary):
             writer.writerow([name, f"{metrics['Accuracy']:.4f}", f"{metrics['F1-Score']:.4f}", f"{metrics['AUC-ROC']:.4f}"])
 
 
-def run_ablation(csv_file, img_dir, epochs=50, lr=1e-4, weight_decay=1e-4, lambda_ae=0.1, device="cuda"):
+def run_ablation(csv_file, img_dir, epochs=50, lr=1e-4, weight_decay=1e-4, lambda_ae=0.1, device="cuda", max_samples=None):
     os.makedirs("results", exist_ok=True)
-    train_loader, val_loader = get_rsna_loaders(csv_file, img_dir)
+    train_loader, val_loader = get_rsna_loaders(csv_file, img_dir, max_samples=max_samples)
 
     summary = {}
     criterion_ce = nn.CrossEntropyLoss()
@@ -251,11 +251,11 @@ def run_ablation(csv_file, img_dir, epochs=50, lr=1e-4, weight_decay=1e-4, lambd
 
 
 if __name__ == "__main__":
-    CSV_FILE = "stage_2_train_labels.csv"
-    IMG_DIR = "stage_2_train_images"
+    CSV_FILE = "data/rsna-pneumonia-detection-challenge/stage_2_train_labels.csv"
+    IMG_DIR = "data/rsna-pneumonia-detection-challenge/stage_2_train_images"
     DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
-    run_ablation(CSV_FILE, IMG_DIR, epochs=50, device=DEVICE)
+    run_ablation(CSV_FILE, IMG_DIR, epochs=10, device=DEVICE, max_samples=500)
 
     #After running check the results folder.
     

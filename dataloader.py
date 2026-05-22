@@ -11,20 +11,23 @@ from sklearn.model_selection import train_test_split
 class RSNADICOMDataset(Dataset):
     """Custom Dataset for RSNA Pneumonia Detection Challenge."""
     
-    def __init__(self, csv_file, img_dir, transform=None, patch_size=7, is_train=True, split_ratio=0.2, random_seed=42):
+    def __init__(self, csv_file, img_dir, transform=None, patch_size=7, is_train=True, split_ratio=0.2, random_seed=42, max_samples=None):
         self.img_dir = img_dir
         self.patch_size = patch_size
-        
+
         df = pd.read_csv(csv_file)
         patient_df = df.groupby('patientId')['Target'].max().reset_index()
-        
+
+        if max_samples is not None:
+            patient_df = patient_df.sample(n=min(max_samples, len(patient_df)), random_state=random_seed).reset_index(drop=True)
+
         train_patients, val_patients = train_test_split(
-            patient_df, 
-            test_size=split_ratio, 
-            stratify=patient_df['Target'], 
+            patient_df,
+            test_size=split_ratio,
+            stratify=patient_df['Target'],
             random_state=random_seed
         )
-        
+
         self.active_df = train_patients.reset_index(drop=True) if is_train else val_patients.reset_index(drop=True)
         
         if transform:
@@ -74,21 +77,23 @@ class RSNADICOMDataset(Dataset):
         
         return image_tensor, sequence_tensor, torch.tensor(label, dtype=torch.long)
 
-def get_rsna_loaders(csv_file, img_dir, batch_size=32, patch_size=7, split_ratio=0.2, num_workers=0):
+def get_rsna_loaders(csv_file, img_dir, batch_size=32, patch_size=7, split_ratio=0.2, num_workers=0, max_samples=None):
     train_dataset = RSNADICOMDataset(
         csv_file=csv_file,
         img_dir=img_dir,
         patch_size=patch_size,
         is_train=True,
-        split_ratio=split_ratio
+        split_ratio=split_ratio,
+        max_samples=max_samples,
     )
-    
+
     val_dataset = RSNADICOMDataset(
         csv_file=csv_file,
         img_dir=img_dir,
         patch_size=patch_size,
         is_train=False,
-        split_ratio=split_ratio
+        split_ratio=split_ratio,
+        max_samples=max_samples,
     )
     
     train_loader = DataLoader(

@@ -8,3 +8,5 @@ ENV/
 .vscode/
 .DS_Store
 .claude/
+data/
+results/

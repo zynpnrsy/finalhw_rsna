@@ -9,8 +9,8 @@
 | [Melih_Yildiz.md](Melih_Yildiz.md) | Melih Yıldız | Sequence Modeling & Hyperparameter Tuning |
 | [Jale_Ozcan.md](Jale_Ozcan.md) | Jale Özcan | Training, Ablation Studies & Visualization |
 
-## Audit
+## Proje Raporu
 
-| File | Content |
+| Dosya | İçerik |
 |---|---|
-| [FINAL_AUDIT.md](FINAL_AUDIT.md) | Full project audit — architecture, bug fixes, test results, bonus point breakdown |
+| [Fınal Rapor.md](Fınal%20Rapor.md) | Kapsamlı proje raporu — mimari, eğitim, ablation, test sonuçları, bonus puan dökümü |
