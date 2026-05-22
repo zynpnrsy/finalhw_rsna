@@ -1,6 +1,6 @@
 # Multi-Block Deep Learning Architecture for Pneumonia Detection from Chest Radiographs
 
-**Authors:** Üye 1 · Üye 2 · Üye 3 · Üye 4
+**Authors:** Emir Gül · Zeynep Pınarsoy · Jale Özcan · Melih Yıldız
 
 ---
 
@@ -23,7 +23,7 @@ We address this gap by proposing a modular, multi-block architecture that proces
 5. An LSTM that models the spatial patch sequence of the image, capturing long-range dependencies across regions of the radiograph.
 6. A Dense Classification Head that maps the final representation to a binary pneumonia/normal prediction.
 
-The dataset used in this work is the RSNA Pneumonia Detection Challenge dataset, which has been adopted and studied in peer-reviewed research (Islam et al., 2024, *Scientific Reports*). The motivation for this dataset selection, the architectural choices, hyperparameter tuning strategy, and ablation study results are detailed in the sections that follow.
+The dataset used in this work is the RSNA Pneumonia Detection Challenge dataset, which has been adopted and studied in peer-reviewed research (Islam et al., 2024, _Scientific Reports_). The motivation for this dataset selection, the architectural choices, hyperparameter tuning strategy, and ablation study results are detailed in the sections that follow.
 
 ---
 
@@ -31,11 +31,12 @@ The dataset used in this work is the RSNA Pneumonia Detection Challenge dataset,
 
 **Source:** RSNA Pneumonia Detection Challenge dataset, as used in:
 
-> Islam, M. et al. "Deep learning-based pneumonia detection from chest X-rays." *Scientific Reports* 14, 2024. https://www.nature.com/articles/s41598-024-52156-7
+> Islam, M. et al. "Deep learning-based pneumonia detection from chest X-rays." _Scientific Reports_ 14, 2024. https://www.nature.com/articles/s41598-024-52156-7
 
 **Justification:** The dataset consists of 26,684 frontal-view chest radiographs in DICOM format, annotated by board-certified radiologists as part of an RSNA-organized clinical challenge. Its adoption in peer-reviewed literature (Islam et al., 2024) validates its quality and suitability for evaluating deep learning architectures. The DICOM format preserves full 12–16 bit radiometric depth, making it more representative of real clinical data compared to standard 8-bit image benchmarks.
 
 **Preprocessing:**
+
 - DICOM pixel arrays normalized to [0, 1] via min-max scaling and converted to 8-bit grayscale.
 - Images resized to 224×224 pixels.
 - Stratified train/validation split (80/20) at the patient level to prevent data leakage.
@@ -94,20 +95,20 @@ where λ is a tunable weighting coefficient (default λ = 0.1).
 
 ### 4.1 Training Setup
 
-| Hyperparameter | Value |
-|---|---|
-| Optimizer | AdamW |
-| Learning rate | 1e-4 |
-| Weight decay | 1e-4 |
-| Batch size | 32 |
-| Epochs | 50 |
-| LR scheduler | CosineAnnealingLR |
-| AE latent channels | 128 |
-| CNN output channels | 256 |
-| LSTM hidden size | 512 |
-| LSTM layers | 2 |
-| Dropout | 0.3 |
-| AE loss weight (λ) | 0.1 |
+| Hyperparameter      | Value             |
+| ------------------- | ----------------- |
+| Optimizer           | AdamW             |
+| Learning rate       | 1e-4              |
+| Weight decay        | 1e-4              |
+| Batch size          | 32                |
+| Epochs              | 50                |
+| LR scheduler        | CosineAnnealingLR |
+| AE latent channels  | 128               |
+| CNN output channels | 256               |
+| LSTM hidden size    | 512               |
+| LSTM layers         | 2                 |
+| Dropout             | 0.3               |
+| AE loss weight (λ)  | 0.1               |
 
 ### 4.2 Evaluation Metrics
 
@@ -115,12 +116,12 @@ Models are evaluated on the held-out validation set using Accuracy, Precision, R
 
 ### 4.3 Results
 
-| Model | Accuracy | F1-Score | AUC-ROC |
-|---|---|---|---|
-| Full Model (AE + CNN + Res + Att + LSTM + Dense) | TBD | TBD | TBD |
-| No AE (CNN + Res + Att + LSTM + Dense) | TBD | TBD | TBD |
-| No LSTM (AE + CNN + Res + Att + Dense) | TBD | TBD | TBD |
-| No Attention (AE + CNN + Res + LSTM + Dense) | TBD | TBD | TBD |
+| Model                                            | Accuracy | F1-Score | AUC-ROC |
+| ------------------------------------------------ | -------- | -------- | ------- |
+| Full Model (AE + CNN + Res + Att + LSTM + Dense) | TBD      | TBD      | TBD     |
+| No AE (CNN + Res + Att + LSTM + Dense)           | TBD      | TBD      | TBD     |
+| No LSTM (AE + CNN + Res + Att + Dense)           | TBD      | TBD      | TBD     |
+| No Attention (AE + CNN + Res + LSTM + Dense)     | TBD      | TBD      | TBD     |
 
 ---
 
@@ -162,10 +163,10 @@ finalhw_rsna/
 
 ## References
 
-Islam, M. et al. "Deep learning-based pneumonia detection from chest X-rays." *Scientific Reports* 14, 2024. https://www.nature.com/articles/s41598-024-52156-7
+Islam, M. et al. "Deep learning-based pneumonia detection from chest X-rays." _Scientific Reports_ 14, 2024. https://www.nature.com/articles/s41598-024-52156-7
 
-He, K. et al. "Deep Residual Learning for Image Recognition." *CVPR*, 2016.
+He, K. et al. "Deep Residual Learning for Image Recognition." _CVPR_, 2016.
 
-Hu, J. et al. "Squeeze-and-Excitation Networks." *CVPR*, 2018.
+Hu, J. et al. "Squeeze-and-Excitation Networks." _CVPR_, 2018.
 
-Hochreiter, S. & Schmidhuber, J. "Long Short-Term Memory." *Neural Computation*, 1997.
+Hochreiter, S. & Schmidhuber, J. "Long Short-Term Memory." _Neural Computation_, 1997.

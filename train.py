@@ -256,3 +256,6 @@ if __name__ == "__main__":
     DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
     run_ablation(CSV_FILE, IMG_DIR, epochs=50, device=DEVICE)
+
+    #After running check the results folder.
+    
